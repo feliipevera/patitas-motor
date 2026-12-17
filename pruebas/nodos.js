@@ -1,6 +1,5 @@
 const Nodo = require("../src/Nodo");
 
-// Atenciones de Lola
 const atencion1 = {
   fecha: "02/02",
   motivo: "Vacunación",
@@ -22,19 +21,15 @@ const atencion3 = {
   costo: 150000
 };
 
-// Crear los nodos
 const nodo1 = new Nodo(atencion1);
 const nodo2 = new Nodo(atencion2);
 const nodo3 = new Nodo(atencion3);
 
-// Enlazar en orden cronológico
 nodo1.siguiente = nodo2;
 nodo2.siguiente = nodo3;
 
-// Referencia al primero
 const cabeza = nodo1;
 
-// Recorrido: imprimir cada atención
 console.log("Historial de Lola:");
 let actual = cabeza;
 while (actual !== null) {
@@ -47,7 +42,6 @@ while (actual !== null) {
   actual = actual.siguiente;
 }
 
-// Otro recorrido: costo total
 let total = 0;
 actual = cabeza;
 while (actual !== null) {
@@ -56,7 +50,6 @@ while (actual !== null) {
 }
 console.log("Costo total: $" + total.toLocaleString("es-CO"));
 
-// Perder un enlace a propósito
 nodo1.siguiente = null;
 
 console.log("Historial después de perder el enlace:");

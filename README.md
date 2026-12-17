@@ -11,3 +11,6 @@ Proyecto de historial clinico de mascotas con nodos enlazados
 ## Como correrlo
 
 node pruebas/nodos.js
+
+- src/ListaEnlazada.js clase ListaEnlazada
+- pruebas/lista.js pruebas de la lista
