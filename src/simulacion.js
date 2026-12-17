@@ -1,4 +1,5 @@
 const Recepcion = require("./Recepcion");
+const Editor = require("./Editor");
 
 const llegadas = [
   { mascota: "Toby", tipo: "General", motivo: "Control de vacunas", llegada: 480 },
@@ -17,6 +18,7 @@ function aHora(minutos) {
 }
 
 const recepcion = new Recepcion();
+const editor = new Editor();
 let reloj = llegadas[0].llegada;
 let siguienteLlegada = 0;
 let atendidos = 0;
@@ -25,6 +27,8 @@ let sumaUrgencias = 0;
 let cantidadUrgencias = 0;
 let sumaGenerales = 0;
 let cantidadGenerales = 0;
+
+console.log("Reporte de atencion");
 
 while (atendidos < llegadas.length) {
   while (siguienteLlegada < llegadas.length && llegadas[siguienteLlegada].llegada <= reloj) {
@@ -44,6 +48,29 @@ while (atendidos < llegadas.length) {
       " - atencion " + aHora(reloj) +
       " - espera " + espera + " min"
     );
+
+    const atencion = {
+      mascota: turno.mascota,
+      motivo: turno.motivo,
+      hora: aHora(reloj),
+      espera: espera
+    };
+
+    let destino = turno.mascota;
+    if (turno.mascota === "Nala") {
+      destino = "Rocky";
+    }
+
+    editor.agregar(destino, atencion);
+
+    if (destino !== atencion.mascota) {
+      console.log("Error: la atencion de " + atencion.mascota + " se registro en " + destino);
+      editor.deshacer();
+      console.log("Se deshizo el registro equivocado");
+      editor.agregar(atencion.mascota, atencion);
+      console.log("Se registro en " + atencion.mascota);
+    }
+
     if (turno.tipo === "Urgencia") {
       sumaUrgencias = sumaUrgencias + espera;
       cantidadUrgencias++;
@@ -59,3 +86,21 @@ while (atendidos < llegadas.length) {
 console.log("");
 console.log("Espera promedio urgencias: " + (sumaUrgencias / cantidadUrgencias).toFixed(2) + " min");
 console.log("Espera promedio generales: " + (sumaGenerales / cantidadGenerales).toFixed(2) + " min");
+
+console.log("");
+console.log("Historial actualizado");
+let totalRegistradas = 0;
+for (const [mascota, historial] of editor.registro.historiales) {
+  console.log(mascota);
+  historial.recorrer(function (a) {
+    console.log("  " + a.hora + " - " + a.motivo + " - espera " + a.espera + " min");
+  });
+  totalRegistradas = totalRegistradas + historial.obtenerTamanio();
+}
+console.log("Atenciones registradas: " + totalRegistradas);
+
+console.log("");
+const nadie = recepcion.llamarSiguiente();
+if (nadie === null) {
+  console.log("La sala esta vacia no hay nadie para llamar");
+}

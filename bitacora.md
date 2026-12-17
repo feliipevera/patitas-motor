@@ -218,3 +218,22 @@ El tope esta a la izquierda
 
 En el paso 7 la accion nueva vacio la pila de rehacer
 Por eso el rehacer del paso 8 no hizo nada
+
+
+# Ejercicio 8 Patitas v0.2
+
+## Tabla de estructuras
+
+| Estructura | Principio | Uso en Patitas | Complejidad de operaciones principales |
+|
+| Nodo | Secuencial | Guarda una atencion y apunta al siguiente | Crear O(1) |
+| ListaEnlazada | Secuencial | Historial de cada mascota | Agregar al inicio O(1) agregar al final O(1) buscar O(n) eliminar O(n) |
+| Cola | FIFO | Sala de espera de urgencias y generales | Encolar O(1) desencolar O(1) |
+| Pila | LIFO | Acciones para deshacer y rehacer | Apilar O(1) desapilar O(1) |
+| RegistroClinico | Indice con Map de listas | Un historial por mascota | Registrar atencion O(1) |
+| Recepcion | FIFO con prioridad | Atiende urgencias antes que generales | Registrar llegada O(1) llamar siguiente O(1) |
+| Editor | LIFO con dos pilas | Deshacer y rehacer sobre el registro | Agregar O(1) eliminar O(n) deshacer O(n) rehacer O(n) |
+
+## Nota
+
+Las pilas del Editor son O(1) pero deshacer y rehacer llaman a eliminar o insertarDespuesDe de la lista y esas buscan el nodo por eso son O(n)
