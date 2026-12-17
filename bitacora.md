@@ -180,3 +180,41 @@ Espera promedio generales 58.75 min
 ## Comparacion con el programa
 
 El resultado del programa coincide con el calculo manual
+
+
+# Ejercicio 7 Deshacer y rehacer
+
+## Decision de la pila
+
+Construi la pila con nodos porque ya tenia la clase Nodo y apilar y desapilar solo cambian el tope
+Con un arreglo push y pop tambien serian O(1)
+
+## Complejidad de la pila
+
+| Operacion | Complejidad |
+|
+| apilar | O(1) |
+| desapilar | O(1) |
+| verTope | O(1) |
+| estaVacia | O(1) |
+| tamanio | O(1) |
+
+## Traza de las dos pilas
+
+El tope esta a la izquierda
+
+| Paso | Historial | Pila deshacer | Pila rehacer |
+|
+| 1 agregar A | A | agregar A | vacia |
+| 2 agregar B | A B | agregar B / agregar A | vacia |
+| 3 eliminar A | B | eliminar A / agregar B / agregar A | vacia |
+| 4 deshacer | A B | agregar B / agregar A | eliminar A |
+| 5 deshacer | A | agregar A | agregar B / eliminar A |
+| 6 rehacer | A B | agregar B / agregar A | eliminar A |
+| 7 agregar C | A B C | agregar C / agregar B / agregar A | vacia |
+| 8 rehacer | A B C | agregar C / agregar B / agregar A | vacia |
+
+## Resultado
+
+En el paso 7 la accion nueva vacio la pila de rehacer
+Por eso el rehacer del paso 8 no hizo nada

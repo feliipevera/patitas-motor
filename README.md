@@ -34,3 +34,6 @@ node pruebas/casos.js
 - pruebas/tiempos.js
 - src/Recepcion.js
 - src/simulacion.js
+- src/Pila.js
+- src/Editor.js
+- pruebas/editor.js
