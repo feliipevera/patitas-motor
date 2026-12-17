@@ -28,34 +28,34 @@ Es lo mismo que dijo la directora si sacan una hoja de la carpeta ya no sabemos 
 
 Lista vacia
 antes: cabeza null cola null
-despues: cabeza - A - cola
+despues: cabeza --> [A] <-- cola
 Cambian cabeza y cola
 
 Lista con un nodo
-antes: cabeza - A - cola
-despues: cabeza -A- B - cola
+antes: cabeza --> [A] <-- cola
+despues: cabeza --> [A] --> [B] <-- cola
 Cambian el siguiente de A y la cola
 
 Lista con varios nodos
-antes: cabeza -A- B - C - cola
-despues: cabeza -A- B - C - D - cola
+antes: cabeza --> [A] --> [B] --> [C] <-- cola
+despues: cabeza --> [A] --> [B] --> [C] --> [D] <-- cola
 Cambian el siguiente de C y la cola
 
 ### Agregar al inicio
 
 Lista vacia
 antes: cabeza null cola null
-despues: cabeza - [A] - cola
+despues: cabeza --> [A] <-- cola
 Cambian cabeza y cola
 
 Lista con un nodo
-antes: cabeza - [A] - cola
-despues: cabeza - [B] - [A] - cola
+antes: cabeza --> [A] <-- cola
+despues: cabeza --> [B] --> [A] <-- cola
 Cambian el siguiente del nuevo y la cabeza
 
 Lista con varios nodos
-antes: cabeza - [A] - [B] - [C] - cola
-despues: cabeza - [D] - [A] - [B] - [C] - cola
+antes: cabeza --> [A] --> [B] --> [C] <-- cola
+despues: cabeza --> [D] --> [A] --> [B] --> [C] <-- cola
 Cambian el siguiente del nuevo y la cabeza
 
 ## Complejidad
@@ -66,3 +66,40 @@ recorrer O(n) porque pasa por todos los nodos
 aArreglo O(n) porque usa recorrer
 estaVacia O(1) solo mira la cabeza
 obtenerTamanio O(1) solo devuelve el tamanio
+
+
+# Ejercicio 3 Corregir el historial
+
+## Dibujos de eliminar
+
+### Eliminar la cabeza
+
+antes: cabeza --> [A] --> [B] --> [C] <-- cola
+despues: cabeza --> [B] --> [C] <-- cola
+Cambia la cabeza que ahora es el siguiente de A
+
+### Eliminar un nodo intermedio
+
+antes: cabeza --> [A] --> [B] --> [C] <-- cola
+despues: cabeza --> [A] --> [C] <-- cola
+El siguiente de A ahora apunta a C
+
+### Eliminar la cola
+
+antes: cabeza --> [A] --> [B] --> [C] <-- cola
+despues: cabeza --> [A] --> [B] <-- cola
+B se vuelve la cola y su siguiente es null
+
+## Complejidad
+
+buscar O(n) porque en el peor caso recorre toda la lista
+insertarDespuesDe O(n) porque busca el nodo y luego inserta en O(1)
+eliminar O(n) porque busca el nodo con anterior y actual
+eliminar la cabeza es O(1) pero en el peor caso eliminar es O(n)
+
+## Por que eliminar la cola requiere recorrer
+
+En una lista simplemente enlazada cada nodo solo conoce al siguiente
+La cola no sabe quien esta antes que ella
+Para dejar al penultimo como nueva cola hay que recorrer desde la cabeza hasta encontrarlo
+Por eso eliminar la cola es O(n) aunque tengamos la referencia a la cola
