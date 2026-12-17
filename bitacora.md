@@ -124,3 +124,37 @@ El arreglo debe mover todos los elementos cuando se toca el inicio
 El arreglo accede a la posicion k en O(1) porque usa indices
 La lista debe recorrer k nodos para llegar a la atencion k
 Buscar es O(n) en las dos porque en el peor caso revisa todo
+
+# Ejercicio 5 La sala de espera
+
+## Dibujo de la cola
+
+Despues de encolar a Lola Toby y Mia
+frente --> [Lola] --> [Toby] --> [Mia] <-- final
+Despues de desencolar una vez sale Lola
+frente --> [Toby] --> [Mia] <-- final
+
+## Complejidad
+
+| Operacion | Cola con nodos | Arreglo |
+|
+| Encolar | O(1) | O(1) con push |
+| Desencolar | O(1) | O(n) con shift |
+| Ver frente | O(1) | O(1) |
+| Esta vacia | O(1) | O(1) |
+| Tamanio | O(1) | O(1) |
+
+## Medicion con 100000 turnos
+
+| Operacion | Cola con nodos | Arreglo |
+
+| Encolar | 16.373 ms | 15.731 ms (push) |
+| Desencolar | 1.48 ms | 5.646 s (shift) |
+
+## Explicacion de la diferencia
+
+Encolar tardo casi lo mismo en las dos porque ambas agregan al final sin mover nada
+Desencolar con nodos tardo 1.48 ms y el shift del arreglo tardo 5.646 s
+El arreglo es miles de veces mas lento al desencolar
+La cola solo mueve la referencia frente al siguiente nodo y eso es O(1)
+El shift mueve todos los elementos una posicion y eso es O(n) y se repite 100000 veces

@@ -29,3 +29,6 @@ node pruebas/casos.js
 - src/reporte.js
 - pruebas/
 - bitacora.md
+- src/Cola.js
+- pruebas/cola.js
+- pruebas/tiempos.js
