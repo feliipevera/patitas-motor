@@ -32,3 +32,5 @@ node pruebas/casos.js
 - src/Cola.js
 - pruebas/cola.js
 - pruebas/tiempos.js
+- src/Recepcion.js
+- src/simulacion.js

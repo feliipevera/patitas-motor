@@ -158,3 +158,25 @@ Desencolar con nodos tardo 1.48 ms y el shift del arreglo tardo 5.646 s
 El arreglo es miles de veces mas lento al desencolar
 La cola solo mueve la referencia frente al siguiente nodo y eso es O(1)
 El shift mueve todos los elementos una posicion y eso es O(n) y se repite 100000 veces
+
+
+# Ejercicio 6 Urgencias primero
+
+## Calculo manual
+
+| Orden | Mascota | Tipo | Llegada | Atencion | Espera |
+|
+| 1 | Toby | General | 8:00 | 8:00 | 0 |
+| 2 | Luna | Urgencia | 8:10 | 8:20 | 10 |
+| 3 | Kira | Urgencia | 8:25 | 8:40 | 15 |
+| 4 | Rocky | Urgencia | 9:00 | 9:00 | 0 |
+| 5 | Max | General | 8:05 | 9:20 | 75 |
+| 6 | Simon | General | 8:20 | 9:40 | 80 |
+| 7 | Nala | General | 8:40 | 10:00 | 80 |
+
+Espera promedio urgencias 8.33 min
+Espera promedio generales 58.75 min
+
+## Comparacion con el programa
+
+El resultado del programa coincide con el calculo manual
