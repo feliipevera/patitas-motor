@@ -1,17 +1,31 @@
 # patitas-motor
 
-Proyecto de historial clinico de mascotas con nodos enlazados
+Motor de historiales clinicos para la clinica veterinaria Patitas
+Guarda las atenciones de cada mascota en una lista enlazada
 
-## Contenido
+## Como ejecutarlo
 
-- src/Nodo.js clase Nodo
-- pruebas/nodos.js prueba con las atenciones de Lola
-- bitacora.md diagrama y explicacion
+Instalar Node.js y luego correr
 
-## Como correrlo
+node src/reporte.js
+
+Para las pruebas
 
 node pruebas/nodos.js
+node pruebas/lista.js
+node pruebas/casos.js
 
-- src/ListaEnlazada.js clase ListaEnlazada
-- pruebas/lista.js pruebas de la lista
-- pruebas/casos.js pruebas de busqueda insercion y eliminacion
+## Estructuras
+
+- Nodo guarda una atencion y apunta al siguiente
+- ListaEnlazada tiene cabeza cola y tamanio con agregar buscar insertar y eliminar
+- RegistroClinico guarda una ListaEnlazada por mascota usando un Map
+
+## Archivos
+
+- src/Nodo.js
+- src/ListaEnlazada.js
+- src/RegistroClinico.js
+- src/reporte.js
+- pruebas/
+- bitacora.md

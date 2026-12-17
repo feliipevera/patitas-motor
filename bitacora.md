@@ -103,3 +103,24 @@ En una lista simplemente enlazada cada nodo solo conoce al siguiente
 La cola no sabe quien esta antes que ella
 Para dejar al penultimo como nueva cola hay que recorrer desde la cabeza hasta encontrarlo
 Por eso eliminar la cola es O(n) aunque tengamos la referencia a la cola
+
+
+# Ejercicio 4 Patitas v0.1
+
+## Tabla comparativa lista enlazada vs arreglo
+
+| Operacion | Lista enlazada | Arreglo |
+|
+| Agregar al final | O(1) con cola | O(1) |
+| Agregar al inicio | O(1) | O(n) |
+| Acceder a la atencion k | O(n) | O(1) |
+| Buscar | O(n) | O(n) |
+| Eliminar la primera | O(1) | O(n) |
+
+## Explicacion corta
+
+La lista agrega al inicio y elimina la primera en O(1) porque solo cambia la cabeza
+El arreglo debe mover todos los elementos cuando se toca el inicio
+El arreglo accede a la posicion k en O(1) porque usa indices
+La lista debe recorrer k nodos para llegar a la atencion k
+Buscar es O(n) en las dos porque en el peor caso revisa todo
