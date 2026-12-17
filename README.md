@@ -20,6 +20,7 @@ node src/simulacion.js
 Otros archivos
 
 node src/reporte.js
+node src/catalogo.js
 
 Para las pruebas
 
@@ -53,3 +54,4 @@ node pruebas/editor.js
 - src/simulacion.js
 - pruebas/
 - bitacora.md
+- src/catalogo.js

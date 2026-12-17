@@ -237,3 +237,41 @@ Por eso el rehacer del paso 8 no hizo nada
 ## Nota
 
 Las pilas del Editor son O(1) pero deshacer y rehacer llaman a eliminar o insertarDespuesDe de la lista y esas buscan el nodo por eso son O(n)
+
+
+# Ejercicio 9 El catalogo de servicios anidado
+
+## Diseno de las funciones
+
+| Funcion | Caso base | Reduccion | Combinacion |
+|
+| contarServicios | Categoria sin subcategorias solo cuenta sus servicios | Llamar con cada subcategoria | Sumar los servicios propios mas lo que devuelve cada subcategoria |
+| listarCatalogo | Categoria sin subcategorias imprime su nombre y sus servicios y termina | Llamar con cada subcategoria y nivel mas 1 | No devuelve nada solo imprime en orden con sangria |
+| profundidad | Categoria sin subcategorias devuelve 1 | Llamar con cada subcategoria | 1 mas la profundidad mayor de sus subcategorias |
+
+## Resultados
+
+| Catalogo | Servicios | Profundidad |
+|
+| Original | 9 | 3 |
+| Con Oftalmologia | 10 | 4 |
+
+Las funciones no se modificaron al agregar la subcategoria
+
+## Traza de la pila de llamadas de contarServicios sobre Cirugias
+
+Cirugias tiene 0 servicios y dos subcategorias
+
+1 Se llama contarServicios(Cirugias) total empieza en 0
+2 Se llama contarServicios(Esterilizacion) la pila tiene Cirugias y Esterilizacion
+3 Esterilizacion no tiene subcategorias entonces devuelve 2 y sale de la pila
+4 Cirugias suma 0 mas 2 y total vale 2
+5 Se llama contarServicios(Limpieza dental) la pila tiene Cirugias y Limpieza dental
+6 Limpieza dental no tiene subcategorias entonces devuelve 1 y sale de la pila
+7 Cirugias suma 2 mas 1 y total vale 3
+8 contarServicios(Cirugias) devuelve 3 y la pila queda vacia
+
+Pila en su punto mas alto
+
+tope --> contarServicios(Esterilizacion)
+         contarServicios(Cirugias)
