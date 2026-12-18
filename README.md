@@ -55,3 +55,4 @@ node pruebas/editor.js
 - pruebas/
 - bitacora.md
 - src/catalogo.js
+- pruebas/busqueda.js

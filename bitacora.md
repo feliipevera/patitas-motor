@@ -275,3 +275,39 @@ Pila en su punto mas alto
 
 tope --> contarServicios(Esterilizacion)
          contarServicios(Cirugias)
+
+
+# Ejercicio 10 Buscar en profundidad
+
+## Error del descuento repetido
+
+El error mas comun es aplicar el 10 por ciento en cada llamada recursiva en vez de una sola vez al final
+
+Paquete de Cirugias
+
+Servicios
+Esterilizacion 630000 (280000 mas 350000)
+Limpieza dental 150000
+Total correcto 780000
+
+Forma correcta
+Se suma todo y se descuenta al final
+780000 menos 78000 da 702000
+
+Forma incorrecta
+Esterilizacion 630000 menos 63000 da 567000
+Limpieza dental 150000 menos 15000 da 135000
+Cirugias suma 567000 mas 135000 y da 702000
+Cirugias descuenta otra vez 702000 menos 70200 y da 631800
+
+Resultado
+Correcto 702000
+Con el error 631800
+Diferencia 70200
+
+## Por que es incorrecto
+
+El descuento es del 10 por ciento sobre el total una sola vez
+En la forma incorrecta cada servicio queda con descuento y luego el resultado vuelve a tener descuento
+Por eso se cobra menos de lo debido
+La solucion es separar la suma recursiva en sumarPrecios y aplicar el descuento solo en precioPaquete

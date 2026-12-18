@@ -80,25 +80,72 @@ function profundidad(categoria) {
   return 1 + maxima;
 }
 
-module.exports = { catalogo, contarServicios, listarCatalogo, profundidad };
+function buscarServicio(categoria, nombre) {
+  for (const servicio of categoria.servicios) {
+    if (servicio.nombre === nombre) {
+      return servicio;
+    }
+  }
+  for (const sub of categoria.subcategorias) {
+    const encontrado = buscarServicio(sub, nombre);
+    if (encontrado !== null) {
+      return encontrado;
+    }
+  }
+  return null;
+}
 
-console.log("Catalogo original");
-listarCatalogo(catalogo, 0);
-console.log("Servicios:", contarServicios(catalogo));
-console.log("Profundidad:", profundidad(catalogo));
+function rutaDeServicio(categoria, nombre) {
+  for (const servicio of categoria.servicios) {
+    if (servicio.nombre === nombre) {
+      return [categoria.nombre, servicio.nombre];
+    }
+  }
+  for (const sub of categoria.subcategorias) {
+    const ruta = rutaDeServicio(sub, nombre);
+    if (ruta !== null) {
+      return [categoria.nombre].concat(ruta);
+    }
+  }
+  return null;
+}
 
-console.log("");
-console.log("Cirugias:", contarServicios(catalogo.subcategorias[1]));
+function sumarPrecios(categoria) {
+  let total = 0;
+  for (const servicio of categoria.servicios) {
+    total = total + servicio.precio;
+  }
+  for (const sub of categoria.subcategorias) {
+    total = total + sumarPrecios(sub);
+  }
+  return total;
+}
 
-const especializada = catalogo.subcategorias[0].subcategorias[0];
-especializada.subcategorias.push({
-  nombre: "Oftalmología",
-  servicios: [{ nombre: "Examen de ojos", precio: 95000 }],
-  subcategorias: []
-});
+function precioPaquete(categoria) {
+  const total = sumarPrecios(categoria);
+  return total - total * 10 / 100;
+}
 
-console.log("");
-console.log("Catalogo con Oftalmologia");
-listarCatalogo(catalogo, 0);
-console.log("Servicios:", contarServicios(catalogo));
-console.log("Profundidad:", profundidad(catalogo));
+function serviciosEnRango(categoria, min, max) {
+  let resultado = [];
+  for (const servicio of categoria.servicios) {
+    if (servicio.precio >= min && servicio.precio <= max) {
+      resultado.push(servicio);
+    }
+  }
+  for (const sub of categoria.subcategorias) {
+    resultado = resultado.concat(serviciosEnRango(sub, min, max));
+  }
+  return resultado;
+}
+
+module.exports = {
+  catalogo,
+  contarServicios,
+  listarCatalogo,
+  profundidad,
+  buscarServicio,
+  rutaDeServicio,
+  precioPaquete,
+  serviciosEnRango
+};
