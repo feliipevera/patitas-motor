@@ -1,4 +1,4 @@
-const Nodo = require("../src/Nodo");
+const Nodo = require("../src/estructuras/Nodo");
 
 const atencion1 = {
   fecha: "02/02",
@@ -52,7 +52,7 @@ console.log("Costo total: $" + total.toLocaleString("es-CO"));
 
 nodo1.siguiente = null;
 
-console.log("Historial después de perder el enlace:");
+console.log("Historial despues de perder el enlace:");
 actual = cabeza;
 while (actual !== null) {
   console.log(actual.dato.fecha + " - " + actual.dato.motivo);

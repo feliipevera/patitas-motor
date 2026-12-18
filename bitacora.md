@@ -358,3 +358,27 @@ Por eso la memoria de la recursion es O(n) y la de la iteracion es O(1)
 | Imprimir al reves | Recursiva | Es la mas simple y no necesita estructuras extra y los historiales de una mascota son cortos |
 
 
+# Ejercicio 12 Patitas v1.0
+
+## Resumen de los 12 MiniRetos
+
+| MiniReto | Que construi | Estructura elegida | Por que |
+
+| 1 La consulta cero | Clase Nodo y recorrido enlazado a mano | Nodo | Es la pieza base de las demas estructuras |
+| 2 El historial clinico como lista | ListaEnlazada con cabeza y cola | Lista enlazada | Agrega al inicio y al final en O(1) |
+| 3 Corregir el historial | buscar insertarDespuesDe y eliminar | Lista enlazada | Inserta y elimina cambiando referencias sin mover datos |
+| 4 Patitas v0.1 | RegistroClinico y reporte | Map de listas | Encuentra el historial de cada mascota por nombre |
+| 5 La sala de espera | Cola con frente y final | Cola FIFO | Desencolar es O(1) y el shift del arreglo era miles de veces mas lento |
+| 6 Urgencias primero | Recepcion con dos colas y simulacion | Dos colas | Cada tipo respeta su orden de llegada y las urgencias pasan primero |
+| 7 Deshacer y rehacer | Pila y Editor | Dos pilas LIFO | Lo ultimo que se hizo es lo primero que se deshace |
+| 8 Patitas v0.2 | Simulacion integrada con el Editor | Cola pila y lista juntas | Cada estructura resuelve una parte del problema |
+| 9 El catalogo anidado | contarServicios listarCatalogo y profundidad | Objetos anidados con recursion | El catalogo tiene niveles distintos y la recursion lo recorre sin importar la profundidad |
+| 10 Buscar en profundidad | Busqueda rutas paquete y rango | Recursion con retorno temprano | Busca y construye rutas y el descuento se aplica una sola vez al final |
+| 11 El historial recursivo | Metodos recursivos de la lista | Iterativa casi siempre | La recursion gasta memoria O(n) y se desborda con 100000 nodos |
+| 12 Patitas v1.0 | Demo pruebas y documentacion | Todas juntas | Cada estructura se uso donde mejor resuelve el problema |
+
+## Cierre
+
+El motor queda organizado en src/estructuras y src/dominio
+node demo.js muestra las cinco secciones
+node pruebas/todo.js muestra OK en todas las pruebas

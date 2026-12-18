@@ -4,7 +4,7 @@ const {
   rutaDeServicio,
   precioPaquete,
   serviciosEnRango
-} = require("../src/catalogo");
+} = require("../src/dominio/catalogo");
 
 const nombres = ["Rabia", "Gata", "Peluquería"];
 for (const nombre of nombres) {
