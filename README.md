@@ -56,3 +56,4 @@ node pruebas/editor.js
 - bitacora.md
 - src/catalogo.js
 - pruebas/busqueda.js
+- pruebas/recursivo.js

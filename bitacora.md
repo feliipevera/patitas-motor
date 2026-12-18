@@ -311,3 +311,50 @@ El descuento es del 10 por ciento sobre el total una sola vez
 En la forma incorrecta cada servicio queda con descuento y luego el resultado vuelve a tener descuento
 Por eso se cobra menos de lo debido
 La solucion es separar la suma recursiva en sumarPrecios y aplicar el descuento solo en precioPaquete
+
+
+# Ejercicio 11 El historial de forma recursiva
+
+## Por que la pila de llamadas imprime al reves
+
+imprimirAlReves se llama a si misma con el siguiente nodo antes de imprimir
+Cada llamada queda esperando en la pila hasta que la siguiente termine
+Al llegar al nodo null empiezan a terminar de la ultima a la primera
+Cada una imprime su atencion al terminar
+Por eso salen de la mas reciente a la mas antigua
+La pila de llamadas hace el trabajo de guardar el orden sin usar arreglos ni pilas propias
+
+## Comparacion de resultados
+
+Con los historiales de Lola Toby y Mia las versiones recursivas dieron el mismo tamanio el mismo costo total y la misma busqueda que las iterativas
+
+## Prueba con 100000 atenciones
+
+Se creo una lista con 100000 atenciones
+El tamanio iterativo dio 100000 sin problemas
+El tamanio recursivo dio el error RangeError Maximum call stack size exceeded
+Causa
+Cada nodo agrega una llamada nueva a la pila y ninguna termina hasta llegar al final
+Con 100000 nodos hay 100000 llamadas esperando a la vez
+La pila de llamadas tiene un limite de unas diez mil llamadas y se desborda
+Por eso la memoria de la recursion es O(n) y la de la iteracion es O(1)
+
+## Tabla de tiempo y memoria
+
+| Operacion | Iterativa tiempo | Iterativa memoria | Recursiva tiempo | Recursiva memoria |
+|
+| Tamanio | O(n) recorriendo o O(1) con el contador | O(1) | O(n) | O(n) |
+| Costo total | O(n) | O(1) | O(n) | O(n) |
+| Buscar | O(n) | O(1) | O(n) | O(n) en el peor caso |
+| Imprimir al reves | O(n) pero necesita un arreglo o una pila | O(n) | O(n) | O(n) por la pila de llamadas |
+
+## Decision final
+
+| Operacion | Version oficial | Justificacion |
+|
+| Tamanio | Iterativa con el contador obtenerTamanio | Es O(1) y no se desborda |
+| Costo total | Iterativa | Usa memoria O(1) y funciona con historiales muy largos |
+| Buscar | Iterativa | Misma razon y no corre riesgo de desbordar la pila |
+| Imprimir al reves | Recursiva | Es la mas simple y no necesita estructuras extra y los historiales de una mascota son cortos |
+
+
